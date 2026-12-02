@@ -11,20 +11,22 @@ public class CabTransformer {
         /* Cab.builder()
          .cabNumber()
         .build()*/
-        Cab cab = new Cab();
-        cab.setCabModel(cabRequest.getCabModel());
-        cab.setCabNumber(cabRequest.getCabNumber());
-        cab.setPerKmRate(cabRequest.getPerKmRate());
-        return cab;
+        return Cab.builder()
+                .cabModel(cabRequest.getCabModel())
+                .cabNumber(cabRequest.getCabNumber())
+                .perKmRate(cabRequest.getPerKmRate())
+                .isAvailable(true)
+                .build();
     }
 
     public static CabResponse cabToCabResponse(Cab cab, Driver driver){
-        CabResponse cabResponse = new CabResponse();
-        cabResponse.setPerKmRate(cab.getPerKmRate());
-        cabResponse.setCabModel(cab.getCabModel());
-        cabResponse.setCabNumber(cab.getCabNumber());
-        cabResponse.setDriver(DriverTransformer.DriverToDriverResponse(driver));
-        return cabResponse;
+        return CabResponse.builder()
+                .cabNumber(cab.getCabNumber())
+                .cabModel(cab.getCabModel())
+                .perKmRate(cab.getPerKmRate())
+                .isAvailable(cab.isAvailable())
+                .driver(DriverTransformer.DriverToDriverResponse(driver))
+                .build();
 
     }
 }

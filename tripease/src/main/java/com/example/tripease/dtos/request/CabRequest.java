@@ -13,7 +13,7 @@ import lombok.Setter;
 @Setter
 public class CabRequest {
 
-    private int cabNumber;
+    private String cabNumber;
 
     private String cabModel;
 

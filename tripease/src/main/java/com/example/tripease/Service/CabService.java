@@ -21,8 +21,6 @@ private  final CabRepository cabRepository;
         this.cabRepository = cabRepository;
         this.driverRepository = driverRepository;
     }
-
-
     public CabResponse addCab(CabRequest cabRequest,int driverId) {
         Optional <Driver> optionalDriver = driverRepository.findById(driverId);
 

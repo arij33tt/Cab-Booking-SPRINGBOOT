@@ -17,7 +17,7 @@ public class Cab {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer cabId;
 
-    private int cabNumber;
+    private String cabNumber;
 
     private String cabModel;
 

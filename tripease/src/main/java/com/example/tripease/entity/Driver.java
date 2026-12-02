@@ -30,8 +30,7 @@ public class Driver {
     @JoinColumn(name="driver_id")
     private List<Booking> bookings = new ArrayList<>();
 
-
-    @OneToOne
+        @OneToOne(cascade =  CascadeType.ALL)
     @JoinColumn(name="cab_id")
     Cab cab ;
 

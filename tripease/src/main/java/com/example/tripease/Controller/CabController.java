@@ -17,7 +17,7 @@ private final CabService cabService;
         this.cabService = cabService;
     }
 
-    @PostMapping("/addCab")
+    @PostMapping("/addCab/driver/{driverId}")
     public CabResponse addCab(@RequestBody CabRequest cabRequest,
                               @PathVariable("driverId") int driverId){
         return cabService.addCab(cabRequest,driverId);
